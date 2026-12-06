@@ -1,7 +1,7 @@
 // Write a Program to implement exception handling mechanism for different types of scenarios:-
 // a number cannot be divided by zero.
 // a person cannot be able to vote if his/her age is less than 18.
-// a password cannot be validated if it doesn’t contain an uppercase letter.
+// a password cannot be validated if it doesnâ€™t contain an uppercase letter.
 
 #include <iostream>
 #include <string>
@@ -83,9 +83,9 @@ void checkPassword()
     string password;
 
 // Variables for check password conditions
-    bool hasUppercase = false;
-    bool hasNumber = false;
-    bool hasSpecial = false;
+    bool Uppercase = false;
+    bool Number = false;
+    bool Special = false;
 
     cout << "Enter Your Password :- ";
     cin >> password;
@@ -99,12 +99,12 @@ void checkPassword()
 // check whether character is uppercase (A to Z)
             if (password[i] >= 'A' && password[i] <= 'Z')
             {
-                hasUppercase = true;
+                Uppercase = true;
             }
 // Check whether character is a number (0 to 9)
             if (password[i] >= '0' && password[i] <= '9')
             {
-                hasNumber = true;
+                Number = true;
             }
 // Check whether character is a special character
             if ((password[i] >= '!' && password[i] <= '/') ||
@@ -112,23 +112,23 @@ void checkPassword()
                 (password[i] >= '[' && password[i] <= '`') ||
                 (password[i] >= '{' && password[i] <= '~'))
             {
-                hasSpecial = true;
+                Special = true;
             }
         }
 
 // throw exception if uppercase letter is missing
-        if (hasUppercase == false)
+        if (Uppercase == false)
         {
             throw "The Password must contain an uppercase letter!";
         }
 // throw exception if number is missing
-        if (hasNumber == false)
+        if (Number == false)
         {
             throw "The Password must contain a number!";
         }
 
 // throw exception if special character is missing
-        if (hasSpecial == false)
+        if (Special == false)
         {
             throw "The Password must contain a special character!";
         }
@@ -193,6 +193,3 @@ int main()
 
     return 0;
 }
-
-
-
